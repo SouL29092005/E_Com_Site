@@ -10,9 +10,9 @@ from pymongo import ASCENDING, DESCENDING, IndexModel
 
 load_dotenv(Path(__file__).parent.parent / ".env")
 
-mongo_url = os.environ["MONGO_URL"]
+mongo_url = os.environ.get("MONGO_URL") or "mongodb://localhost:27017"
 client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ["DB_NAME"]]
+db = client[os.environ.get("DB_NAME") or "atelier_kin"]
 
 logger = logging.getLogger(__name__)
 
@@ -23,9 +23,19 @@ INDEXES: dict[str, list[IndexModel]] = {
         IndexModel([("id", ASCENDING)], name="product_id", unique=True),
         IndexModel([("category", ASCENDING), ("price", ASCENDING)], name="product_category_price"),
         IndexModel([("stock", ASCENDING)], name="product_stock"),
+        IndexModel([("seller_id", ASCENDING), ("active", ASCENDING)], name="seller_active_products"),
     ],
+    "users": [IndexModel([("email", ASCENDING)], name="user_email", unique=True)],
     "orders": [
         IndexModel([("order_id", ASCENDING)], name="order_id", unique=True),
+        IndexModel([("buyer_id", ASCENDING), ("created_at", DESCENDING)], name="buyer_order_history"),
+        IndexModel([("items.seller_id", ASCENDING), ("created_at", DESCENDING)], name="seller_order_history"),
+        IndexModel(
+            [("checkout_session_id", ASCENDING)],
+            name="checkout_session_id",
+            unique=True,
+            sparse=True,
+        ),
         IndexModel([("created_at", DESCENDING)], name="order_created_desc"),
     ],
 }
