@@ -2,6 +2,7 @@
 // duty is wiping the react-query cache so one account's data never renders for the next.
 import { queryClient } from "./queryClient";
 import { apiPost } from "./api";
+import { signOutFirebaseUser } from "./firebase";
 import type { Account } from "./types";
 
 // Call after every successful login/signup.
@@ -17,7 +18,11 @@ export async function endSession(redirectTo: string = "/login"): Promise<void> {
   try {
     await apiPost("/auth/logout");
   } finally {
-    queryClient.clear();
-    window.location.assign(redirectTo);
+    try {
+      await signOutFirebaseUser();
+    } finally {
+      queryClient.clear();
+      window.location.assign(redirectTo);
+    }
   }
 }

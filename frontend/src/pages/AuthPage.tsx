@@ -7,14 +7,58 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/lib/authContext";
 import { ApiError, apiPost } from "@/lib/api";
+import { getFirebaseAuth, getFirebaseConfigurationError } from "@/lib/firebase";
 import { beginSession } from "@/lib/session";
 import type { Account } from "@/lib/types";
 
 type AccountRole = "buyer" | "seller";
 
-function getErrorMessage(error: unknown) {
-  if (error instanceof ApiError && error.body && typeof error.body === "object" && "detail" in error.body) {
+function isFirebaseError(error: unknown): error is Error & { code: string } {
+  return (
+    error instanceof Error &&
+    "code" in error &&
+    typeof error.code === "string" &&
+    error.code.startsWith("auth/")
+  );
+}
+
+function getApiDetail(error: unknown): string | null {
+  if (
+    error instanceof ApiError &&
+    error.body &&
+    typeof error.body === "object" &&
+    "detail" in error.body
+  ) {
     return String(error.body.detail);
+  }
+  return null;
+}
+
+function getErrorMessage(error: unknown) {
+  const apiDetail = getApiDetail(error);
+  if (apiDetail) {
+    return apiDetail;
+  }
+  if (isFirebaseError(error)) {
+    if (error.code === "auth/invalid-credential") {
+      return "Email or password is incorrect. Check your details and try again.";
+    }
+    if (error.code === "auth/too-many-requests") {
+      return "Too many attempts. Please wait a moment before trying again.";
+    }
+    if (error.code === "auth/weak-password") {
+      return "Choose a stronger password with at least 8 characters.";
+    }
+    if (error.code === "auth/invalid-email") {
+      return "Enter a valid email address.";
+    }
+    return error.message;
+  }
+  if (error instanceof Error && error.message.startsWith("Firebase is not configured.")) {
+    return error.message;
+  }
+  if (error instanceof Error && error.message.startsWith("We sent a verification email")) {
+    return error.message;
   }
   return "We could not connect to your account. Please try again.";
 }
@@ -32,23 +76,59 @@ export default function AuthPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [formError, setFormError] = useState("");
+  const firebaseConfigurationError = getFirebaseConfigurationError();
   const requestedPath = searchParams.get("next");
   const nextPath =
     requestedPath?.startsWith("/") && !requestedPath.startsWith("//")
       ? requestedPath
       : role === "seller" ? "/seller" : "/account";
   const mutation = useMutation({
-    mutationFn: () => {
+    mutationFn: async () => {
+      const [
+        auth,
+        {
+          createUserWithEmailAndPassword,
+          sendEmailVerification,
+          signInWithEmailAndPassword,
+          updateProfile,
+        },
+      ] = await Promise.all([getFirebaseAuth(), import("@firebase/auth")]);
+      let firebaseUser;
       if (isSignup) {
-        return apiPost<Account>("/auth/signup", {
-          display_name: displayName,
-          email,
-          password,
-          role,
-          ...(role === "seller" ? { store_name: storeName } : {}),
-        });
+        try {
+          const credential = await createUserWithEmailAndPassword(auth, email, password);
+          await updateProfile(credential.user, { displayName });
+          firebaseUser = credential.user;
+        } catch (error) {
+          if (!isFirebaseError(error) || error.code !== "auth/email-already-in-use") {
+            throw error;
+          }
+          firebaseUser = (await signInWithEmailAndPassword(auth, email, password)).user;
+        }
+      } else {
+        firebaseUser = (await signInWithEmailAndPassword(auth, email, password)).user;
       }
-      return apiPost<Account>("/auth/login", { email, password, role });
+      try {
+        return await apiPost<Account>("/auth/firebase/session", {
+          id_token: await firebaseUser.getIdToken(),
+          role,
+          ...(isSignup ? {
+            display_name: displayName,
+            ...(role === "seller" ? { store_name: storeName } : {}),
+          } : {}),
+        });
+      } catch (error) {
+        if (
+          getApiDetail(error) === "Verify your Firebase email before linking this account" &&
+          !firebaseUser.emailVerified
+        ) {
+          await sendEmailVerification(firebaseUser);
+          throw new Error(
+            `We sent a verification email to ${firebaseUser.email ?? email}. Verify it, then sign in again to link your existing account.`,
+          );
+        }
+        throw error;
+      }
     },
     onSuccess: (user) => {
       beginSession(user);
@@ -149,10 +229,11 @@ export default function AuthPage() {
                 </label>
                 <label className="block space-y-2 text-xs text-[#59534B]">
                   Password
-                  <Input required type="password" minLength={isSignup ? 8 : 1} maxLength={72} autoComplete={isSignup ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder={isSignup ? "At least 8 characters" : "Your password"} data-testid="account-password-input" />
+                  <Input required type="password" minLength={isSignup ? 8 : 1} maxLength={128} autoComplete={isSignup ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder={isSignup ? "At least 8 characters" : "Your password"} data-testid="account-password-input" />
                 </label>
+                {firebaseConfigurationError && <p role="alert" className="border border-[#E9C0AE] bg-[#FCF1EB] px-4 py-3 text-xs leading-relaxed text-[#9F4728]" data-testid="firebase-config-error">{firebaseConfigurationError}</p>}
                 {formError && <p role="alert" className="border border-[#E9C0AE] bg-[#FCF1EB] px-4 py-3 text-sm text-[#9F4728]" data-testid="account-form-error">{formError}</p>}
-                <Button type="submit" disabled={mutation.isPending} className="mt-2 h-12 w-full rounded-none bg-[#C85A32] font-mono text-[10px] uppercase tracking-[0.16em] text-white hover:bg-[#B34C26]" data-testid="account-submit-button">
+                <Button type="submit" disabled={mutation.isPending || Boolean(firebaseConfigurationError)} className="mt-2 h-12 w-full rounded-none bg-[#C85A32] font-mono text-[10px] uppercase tracking-[0.16em] text-white hover:bg-[#B34C26]" data-testid="account-submit-button">
                   {mutation.isPending ? "Please wait…" : isSignup ? "Create account" : "Sign in"}
                   {mutation.isPending ? <LockKeyhole className="ml-2 h-4 w-4" /> : <ArrowRight className="ml-2 h-4 w-4" />}
                 </Button>

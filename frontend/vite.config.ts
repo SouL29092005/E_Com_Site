@@ -60,6 +60,8 @@ export default defineConfig(async () => {
     // import outside the initial graph would trigger a re-optimize + reload mid-session.
     optimizeDeps: {
       include: [
+        "@firebase/app",
+        "@firebase/auth",
         "@base-ui/react/button",
         "@base-ui/react/checkbox",
         "@base-ui/react/dialog",

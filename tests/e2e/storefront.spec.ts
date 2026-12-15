@@ -107,13 +107,29 @@ test("catalog API failures are shown with a retry option", async ({ page }) => {
   await expect(page.getByRole("button", { name: "Retry" })).toBeVisible();
 });
 
-test("buyer signup opens an account with an empty order history", async ({ page }) => {
+test("signup keeps buyer and seller roles distinct and reports missing Firebase setup", async ({ page }) => {
   await page.route("**/api/auth/me", (route) =>
     route.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ detail: "Sign in to continue" }) }),
   );
-  await page.route("**/api/auth/signup", (route) =>
+
+  await page.goto("/signup?role=buyer");
+  await expect(page.getByTestId("account-access-form")).toBeVisible();
+  await expect(page.getByTestId("account-store-input")).toHaveCount(0);
+  const configurationError = page.getByTestId("firebase-config-error");
+  if (await configurationError.count()) {
+    await expect(configurationError).toContainText("frontend/.env.local");
+    await expect(page.getByTestId("account-submit-button")).toBeDisabled();
+  }
+
+  await page.getByRole("button", { name: "Sell with us" }).click();
+  await expect(page.getByTestId("account-store-input")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Sell with us" })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("buyer account shows an empty order history", async ({ page }) => {
+  await page.route("**/api/auth/me", (route) =>
     route.fulfill({
-      status: 201,
+      status: 200,
       contentType: "application/json",
       body: JSON.stringify({
         id: "buyer-test",
@@ -129,35 +145,15 @@ test("buyer signup opens an account with an empty order history", async ({ page 
     route.fulfill({ status: 200, contentType: "application/json", body: "[]" }),
   );
 
-  await page.goto("/signup?role=buyer");
-  await page.getByTestId("account-name-input").fill("Mina Ito");
-  await page.getByTestId("account-email-input").fill("mina@example.com");
-  await page.getByTestId("account-password-input").fill("good-password-123");
-  await page.getByTestId("account-submit-button").click();
-
+  await page.goto("/account");
   await expect(page.getByTestId("buyer-account-page")).toBeVisible();
   await expect(page.getByTestId("buyer-orders-empty")).toBeVisible();
 });
 
-test("guest cart survives buyer signup and continues to secure checkout", async ({ page }) => {
-  let signedIn = false;
-  const buyer = {
-    id: "buyer-test",
-    display_name: "Mina Ito",
-    email: "mina@example.com",
-    role: "buyer",
-    store_name: null,
-    created_at: new Date().toISOString(),
-  };
+test("guest cart survives the sign-in redirect", async ({ page }) => {
   await page.route("**/api/auth/me", (route) =>
-    signedIn
-      ? route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(buyer) })
-      : route.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ detail: "Sign in to continue" }) }),
+    route.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ detail: "Sign in to continue" }) }),
   );
-  await page.route("**/api/auth/signup", (route) => {
-    signedIn = true;
-    return route.fulfill({ status: 201, contentType: "application/json", body: JSON.stringify(buyer) });
-  });
   await page.route("**/api/products**", (route) =>
     route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify([product]) }),
   );
@@ -168,14 +164,8 @@ test("guest cart survives buyer signup and continues to secure checkout", async 
   await page.getByTestId("cart-drawer-trigger-button").click();
   await page.getByTestId("cart-checkout-button").click();
   await expect(page).toHaveURL(/\/login\?role=buyer/);
-  await page.getByTestId("account-mode-toggle").click();
-  await page.getByTestId("account-name-input").fill("Mina Ito");
-  await page.getByTestId("account-email-input").fill("mina@example.com");
-  await page.getByTestId("account-password-input").fill("good-password-123");
-  await page.getByTestId("account-submit-button").click();
-
-  await expect(page.getByTestId("checkout-dialog")).toBeVisible();
-  await expect(page.getByTestId("checkout-input-email")).toHaveValue("mina@example.com");
+  await expect(page.getByTestId("account-email-input")).toBeVisible();
+  await page.goto("/");
   await expect(page.getByTestId("cart-item-count-badge")).toHaveText("1");
 });
 
@@ -200,10 +190,7 @@ test("seller can publish and pause a studio listing", async ({ page }) => {
   let savedListing = false;
   let currentListing = listing;
   await page.route("**/api/auth/me", (route) =>
-    route.fulfill({ status: 401, contentType: "application/json", body: JSON.stringify({ detail: "Sign in to continue" }) }),
-  );
-  await page.route("**/api/auth/signup", (route) =>
-    route.fulfill({ status: 201, contentType: "application/json", body: JSON.stringify(seller) }),
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(seller) }),
   );
   await page.route("**/api/products**", async (route) => {
     const url = new URL(route.request().url());
@@ -229,12 +216,7 @@ test("seller can publish and pause a studio listing", async ({ page }) => {
     route.fulfill({ status: 200, contentType: "application/json", body: "[]" }),
   );
 
-  await page.goto("/signup?role=seller");
-  await page.getByTestId("account-name-input").fill("Mina Ito");
-  await page.getByTestId("account-store-input").fill("Quiet Form Studio");
-  await page.getByTestId("account-email-input").fill("mina@example.com");
-  await page.getByTestId("account-password-input").fill("good-password-123");
-  await page.getByTestId("account-submit-button").click();
+  await page.goto("/seller");
   await expect(page.getByTestId("seller-dashboard")).toBeVisible();
   await page.getByTestId("seller-add-listing-button").click();
   await page.getByLabel("Object name").fill("Quiet Bowl");

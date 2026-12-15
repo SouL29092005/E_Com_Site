@@ -25,7 +25,15 @@ INDEXES: dict[str, list[IndexModel]] = {
         IndexModel([("stock", ASCENDING)], name="product_stock"),
         IndexModel([("seller_id", ASCENDING), ("active", ASCENDING)], name="seller_active_products"),
     ],
-    "users": [IndexModel([("email", ASCENDING)], name="user_email", unique=True)],
+    "users": [
+        IndexModel([("email", ASCENDING)], name="user_email", unique=True),
+        IndexModel(
+            [("firebase_uid", ASCENDING)],
+            name="firebase_uid",
+            unique=True,
+            sparse=True,
+        ),
+    ],
     "orders": [
         IndexModel([("order_id", ASCENDING)], name="order_id", unique=True),
         IndexModel([("buyer_id", ASCENDING), ("created_at", DESCENDING)], name="buyer_order_history"),

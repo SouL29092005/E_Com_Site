@@ -32,6 +32,15 @@ class AccountLogin(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class FirebaseSessionRequest(BaseModel):
+    id_token: str = Field(min_length=1, max_length=16384)
+    role: Literal["buyer", "seller"]
+    display_name: str | None = Field(default=None, min_length=2, max_length=120)
+    store_name: str | None = Field(default=None, min_length=2, max_length=120)
+
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+
 class AccountResponse(BaseModel):
     id: str
     display_name: str

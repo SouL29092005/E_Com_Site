@@ -1,12 +1,18 @@
 from fastapi import APIRouter, Depends, Response
 
 from lib.auth import (
+    firebase_session_account,
     get_current_user,
     login_account,
     logout_account,
     register_account,
 )
-from models.accounts import AccountLogin, AccountResponse, AccountSignup
+from models.accounts import (
+    AccountLogin,
+    AccountResponse,
+    AccountSignup,
+    FirebaseSessionRequest,
+)
 
 router = APIRouter(prefix="/auth", tags=["accounts"])
 
@@ -21,6 +27,11 @@ async def login(account: AccountLogin, response: Response):
     return await login_account(
         str(account.email), account.password, account.role, response
     )
+
+
+@router.post("/firebase/session", response_model=AccountResponse)
+async def firebase_session(session: FirebaseSessionRequest, response: Response):
+    return await firebase_session_account(session, response)
 
 
 @router.get("/me", response_model=AccountResponse)

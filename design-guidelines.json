@@ -1,0 +1,318 @@
+{
+  "brand": {
+    "name": "ATELIER KIN",
+    "tagline": "Tactile Objects for Thoughtful Living",
+    "ethos": "A fusion of Japanese Wabi-Sabi ceramics, Scandinavian warm minimalism, and Bauhaus structural precision. Every object is created in limited runs with traceable materials.",
+    "emotional_tone": "Warm, tactile, architectural, calm, quiet luxury, human-crafted",
+    "archetype": "ARCHETYPE 1: ORGANIC & EARTHY with Modernist Swiss Typography Tension"
+  },
+  "visual_direction": {
+    "theme_mode": "warm_light_primary",
+    "background_feel": "Natural unbleached linen & warm chalk paper (#F9F8F5) with micro-grain noise and mineral stone borders (#E6E3DB)",
+    "text_feel": "Charcoal Espresso (#1A1917) and Muted Umber (#6B655B) for high APCA contrast with no harsh pitch black",
+    "accent_feel": "Terracotta Ochre (#C85A32) for primary purchase actions, Sage Moss (#4E6B56) for eco-badges and crafted indicators",
+    "surface_treatment": "Tactile flat-matte surfaces with 1px mineral borders (border-stone-200 / border-[#E6E3DB]), zero generic drop-shadows, subtle warm inner highlights on hover",
+    "header_nav": "Frosted rice-paper glassmorphism: backdrop-blur-xl bg-[#F9F8F5]/85 border-b border-[#E6E3DB]/80 sticky top-0 z-50",
+    "cart_drawer": "Edge-to-edge right sliding panel with tactile paper warmth (#FBFBF9), textured header, progress indicator for complimentary shipping",
+    "grid_approach": "Mode A: The Tetris Asymmetric Grid for catalog showcases + Mode B compact scanning for cart and checkout"
+  },
+  "typography": {
+    "font_pairing": "Playfair Display / Lora (Editorial Serif for Headings) + Manrope / Geist (High-legibility Geometric Humanist Sans for Body & Commerce UI) + IBM Plex Mono (Micro-specifications, batch codes, SKUs, pricing)",
+    "scale": {
+      "h1_hero": "text-4xl sm:text-5xl lg:text-6xl font-serif tracking-tight leading-[1.08] text-[#1A1917]",
+      "h2_section": "text-2xl sm:text-3xl lg:text-4xl font-serif tracking-tight text-[#1A1917]",
+      "h3_card": "text-lg sm:text-xl font-medium tracking-normal text-[#1A1917]",
+      "h4_subhead": "text-base sm:text-lg font-medium text-[#2E2C28]",
+      "body": "text-sm sm:text-base leading-relaxed text-[#59534B]",
+      "caption_mono": "font-mono text-xs uppercase tracking-[0.18em] text-[#8C8479]",
+      "price_tag": "font-mono text-sm sm:text-base font-semibold text-[#1A1917]"
+    },
+    "rules": [
+      "Headlines strictly NEVER use Inter or generic sans. Use serif (Lora or Playfair Display) for emotive personality.",
+      "Overlines/Categories must always be Uppercase + Tiny (text-[11px] or text-xs) + tracking-[0.2em] in monospace.",
+      "Price tags must always utilize font-mono for clear optical numeric alignment.",
+      "Line height for headers is tight (leading-tight or leading-[1.1]), body is relaxed (leading-relaxed)."
+    ]
+  },
+  "colors": {
+    "palette": {
+      "canvas_bg": "#F9F8F5",
+      "surface_card": "#FFFFFF",
+      "surface_subtle": "#F3F1EC",
+      "surface_dark": "#1A1917",
+      "text_primary": "#1A1917",
+      "text_secondary": "#59534B",
+      "text_muted": "#8C8479",
+      "border_subtle": "#E8E5DC",
+      "border_medium": "#D8D3C7",
+      "accent_terracotta": "#C85A32",
+      "accent_terracotta_hover": "#B34C26",
+      "accent_sage": "#4E6B56",
+      "accent_clay": "#D97742",
+      "accent_ochre": "#D4A373",
+      "badge_bg": "#EDE8DF",
+      "badge_text": "#3D3934"
+    },
+    "tailwind_mappings": {
+      "primary_btn": "bg-[#C85A32] text-white hover:bg-[#B34C26] active:scale-[0.98] transition-colors duration-150",
+      "secondary_btn": "bg-[#F3F1EC] text-[#1A1917] border border-[#D8D3C7] hover:bg-[#EDE8DF] hover:border-[#BFB8AA] transition-colors duration-150",
+      "ghost_btn": "text-[#59534B] hover:text-[#1A1917] hover:bg-[#F3F1EC] transition-colors duration-150",
+      "card_container": "bg-white border border-[#E8E5DC] hover:border-[#D8D3C7] transition-all duration-200",
+      "badge_edition": "bg-[#EDE8DF] text-[#3D3934] font-mono text-[11px] uppercase tracking-wider px-2 py-0.5 rounded-none border border-[#D8D3C7]"
+    }
+  },
+  "layout_and_grids": {
+    "header_nav": {
+      "height": "h-20",
+      "structure": "3-column balanced grid: Left (Editorial navigation: All, Ceramics, Living, Lighting, Journal), Center (Logo: ATELIER KIN in tracked serif), Right (Search trigger, Wishlist, Cart Drawer button with live badge indicator, Currency USD)",
+      "top_announcement_bar": "bg-[#1A1917] text-[#EDE8DF] py-2 px-4 text-xs font-mono text-center tracking-widest flex items-center justify-between overflow-hidden"
+    },
+    "hero_section": {
+      "type": "Asymmetric Editorial Canvas with Split Depth",
+      "left_col": "col-span-12 lg:col-span-7 flex flex-col justify-center py-12 lg:py-20 pr-0 lg:pr-12",
+      "right_col": "col-span-12 lg:col-span-5 relative group overflow-hidden bg-[#F3F1EC] border border-[#E8E5DC]",
+      "visual": "Macro tactile shot of ceramic vase / clay artisan with live collection badge: 'SERIES 04: CLAY & SHADOW'",
+      "cta_group": "Side-by-side: 'Explore Series 04' (primary terracotta) and 'View Process Film' (underlined text link with play icon)"
+    },
+    "catalog_layout": {
+      "filter_bar": "Sticky sub-navigation below header with category pills ('All Works', 'Ceramics & Vessels', 'Tableware', 'Ambient Lighting', 'Sculptural Decor'), in-stock filter toggle, sort dropdown ('Curated', 'Price: Low to High', 'Price: High to Low', 'Newest Editions'), and active search input with clear trigger.",
+      "product_grid": "Responsive Tetris grid: 1 col on mobile, 2 cols on tablet, 3-4 cols on desktop. Featured spotlight cards span 2 cols to interrupt visual fatigue with artisanal craftsmanship vignettes."
+    },
+    "product_card": {
+      "aspect_ratio": "aspect-[4/5] object-cover bg-[#F3F1EC]",
+      "hover_behavior": "Gentle 1.03 scale zoom with secondary angle fade-in, quick 'Add to Cart' slide-up button with tactile haptic sound feedback simulation",
+      "metadata": "Category pill in mono, Title in serif, Material details (e.g., 'Hand-thrown Stoneware / Matte Glaze'), Price in mono, Stock status badge ('Small Batch: 6 left')"
+    },
+    "product_detail_modal_or_view": {
+      "type": "Immersive Drawer/Modal + Dedicated Page capability",
+      "gallery": "Multi-view thumbnails with active high-res zoom on mouse move",
+      "provenance": "Studio origin, Artisan name, Craft technique, Dimensions (H x W x D in cm and inches), Weight, Care instructions accordion",
+      "quantity_control": "Tactile minus/plus stepper with direct keyboard entry, stock ceiling validation, and instant 'Add to Bag' feedback toast via sonner"
+    },
+    "cart_drawer": {
+      "placement": "Slide-out sheet from right with backdrop blur (#1A1917/40)",
+      "shipping_goal_bar": "Dynamic progress bar: 'Add $24.00 more for complimentary studio packaging & insured transit'",
+      "item_row": "Square 80x80 thumbnail, title, material variant, quantity stepper [- 1 +], price calculation, item removal with undo option",
+      "order_summary": "Subtotal, Estimated Carbon-Neutral Shipping, Sales Tax calculation, Promo code accordion ('ATELIER10' for 10% demo discount)",
+      "cta": "Prominent 'Proceed to Studio Checkout' button with lock icon"
+    },
+    "checkout_modal_demo": {
+      "type": "Seamless 2-Step Fast Checkout modal",
+      "step_1": "Shipping destination, Contact Email, Courier preference (Standard 3-5 days vs Studio Express Courier)",
+      "step_2": "Demo Payment (Pre-filled test card or instant 1-click Demo Pay), Order Review, Dynamic live total",
+      "confirmation_state": "Serif celebration headline: 'Order Confirmed: ATK-84920', simulated tracking timeline, print receipt button, and automated cart clearance"
+    }
+  },
+  "interactive_states": {
+    "empty_search_state": "Artful zero-results view with suggested search pills ('Vase', 'Stoneware', 'Pitcher', 'Lighting') and 'Reset Filters' CTA",
+    "empty_cart_state": "Tactile empty basket illustration, 'Your collection bag is empty', curated quick-add carousel of studio bestsellers",
+    "loading_skeleton": "Warm bone-colored shimmer skeletons matching exact aspect-[4/5] image ratios and typography heights without jarring layout shifts",
+    "toast_feedback": "Uses sonner with custom earthy styling: dark charcoal pill with terracotta accents, showing item thumbnail, name, and 'View Bag' link"
+  },
+  "curated_media_assets": {
+    "hero_image": {
+      "url": "https://images.unsplash.com/photo-1643569556871-91ec60671ed7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBjZXJhbWljJTIwdmFzZSUyMHRhYmxld2FyZXxlbnwwfHx8fDE3OTU2OTMwODF8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Architectural Torus Ceramic Vase in warm sand lighting",
+      "caption": "Form No. 09 — Hand-sculpted Torus Vessel"
+    },
+    "artisan_wheel_story": {
+      "url": "https://images.unsplash.com/photo-1595351298020-038700609878?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwxfHxhcnRpc2FuJTIwaGFuZGNyYWZ0ZWQlMjBkZXNpZ24lMjBjZXJhbWljcyUyMGZ1cm5pdHVyZXxlbnwwfHx8fDE3OTU2OTMwODd8MA&ixlib=rb-4.1.0&q=85",
+      "alt": "Master ceramicist centering natural clay on the spinning wheel",
+      "caption": "Studio Dispatch: Kyoto Clay Processing"
+    },
+    "products": [
+      {
+        "id": "prod_01",
+        "title": "Torus Hollow Vessel",
+        "category": "Ceramics & Vessels",
+        "price": 185.00,
+        "rating": 4.9,
+        "reviewsCount": 28,
+        "edition": "Batch 04 / 35 Made",
+        "stock": 6,
+        "image": "https://images.unsplash.com/photo-1643569556871-91ec60671ed7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwxfHxtb2Rlcm4lMjBjZXJhbWljJTIwdmFzZSUyMHRhYmxld2FyZXxlbnwwfHx8fDE3OTU2OTMwODF8MA&ixlib=rb-4.1.0&q=85",
+        "materials": "Coarse Sandstone Stoneware, Unglazed Raw Exterior",
+        "dimensions": "28cm H × 24cm W × 8cm D",
+        "description": "A geometric contemplation in negative space. The Torus vessel balances hollow architecture with raw mineral tactility, ideal for dried foliage or standalone sculptural display."
+      },
+      {
+        "id": "prod_02",
+        "title": "Celadon Studio Flagon",
+        "category": "Ceramics & Vessels",
+        "price": 140.00,
+        "rating": 4.8,
+        "reviewsCount": 19,
+        "edition": "Batch 02 / 50 Made",
+        "stock": 12,
+        "image": "https://images.unsplash.com/photo-1481401908818-600b7a676c0d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwzfHxhcnRpc2FuJTIwaGFuZGNyYWZ0ZWQlMjBkZXNpZ24lMjBjZXJhbWljcyUyMGZ1cm5pdHVyZXxlbnwwfHx8fDE3OTU2OTMwODd8MA&ixlib=rb-4.1.0&q=85",
+        "materials": "Reduction Fired Porcelain, Pale Sage Ash Glaze",
+        "dimensions": "32cm H × 14cm Diameter",
+        "description": "Graduated cylindrical silhouettes finished in muted celadon and deep olive slips. Fired over 48 hours in a wood-burning reduction kiln for subtle natural variations."
+      },
+      {
+        "id": "prod_03",
+        "title": "Artisanal Pinch Tableware Set",
+        "category": "Tableware",
+        "price": 220.00,
+        "rating": 5.0,
+        "reviewsCount": 42,
+        "edition": "Core Collection",
+        "stock": 8,
+        "image": "https://images.unsplash.com/photo-1740478949628-ff562c3c3923?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHw0fHxhcnRpc2FuJTIwaGFuZGNyYWZ0ZWQlMjBkZXNpZ24lMjBjZXJhbWljcyUyMGZ1cm5pdHVyZXxlbnwwfHx8fDE3OTU2OTMwODd8MA&ixlib=rb-4.1.0&q=85",
+        "materials": "Food-grade White Kaolin Clay, Matte Milk Glaze",
+        "dimensions": "Set of 4 Nesting Bowls (12cm to 26cm)",
+        "description": "Formed by intuitive hand-pinching techniques. Every bowl bears the soft impression of the artisan's thumb, creating an intimate tactile ritual during meals."
+      },
+      {
+        "id": "prod_04",
+        "title": "Arch Sculptural Solitary Vase",
+        "category": "Ceramics & Vessels",
+        "price": 165.00,
+        "rating": 4.7,
+        "reviewsCount": 15,
+        "edition": "Batch 03 / 25 Made",
+        "stock": 3,
+        "image": "https://images.unsplash.com/photo-1665512594386-051aad8b9f68?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwzfHxtb2Rlcm4lMjBjZXJhbWljJTIwdmFzZSUyMHRhYmxld2FyZXxlbnwwfHx8fDE3OTU2OTMwODF8MA&ixlib=rb-4.1.0&q=85",
+        "materials": "Earthy Chamotte Clay, Textured Pumice Slip",
+        "dimensions": "36cm H × 18cm W",
+        "description": "An exaggerated organic loop neck holding a single botanic stalk. Designed to create dramatic cast shadows during sunrise and golden hour."
+      },
+      {
+        "id": "prod_05",
+        "title": "Minimalist Pour-Over Coffee Brewer",
+        "category": "Tableware",
+        "price": 95.00,
+        "rating": 4.9,
+        "reviewsCount": 63,
+        "edition": "Studio Essential",
+        "stock": 14,
+        "image": "https://images.unsplash.com/photo-1620051524347-854568bb2e0f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MTJ8MHwxfHNlYXJjaHwzfHxtaW5pbWFsaXN0JTIwaG9tZSUyMGRlY29yJTIwY29mZmVlJTIwbWFrZXIlMjBsYW1wfGVufDB8fHx8MTc5NTY5MzA4N3ww&ixlib=rb-4.1.0&q=85",
+        "materials": "Borosilicate Glass, Walnut Collar, Ceramic Dripper",
+        "dimensions": "600ml Capacity / 20cm H",
+        "description": "Slow extraction engineered with dual-angle internal spiral ribs for balanced clarity and sweetness in single-origin brews."
+      },
+      {
+        "id": "prod_06",
+        "title": "Terra Cotta Botanical Pot & Saucer",
+        "category": "Sculptural Decor",
+        "price": 85.00,
+        "rating": 4.8,
+        "reviewsCount": 31,
+        "edition": "Batch 01 / 60 Made",
+        "stock": 9,
+        "image": "https://images.unsplash.com/photo-1597696929736-6d13bed8e6a8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzB8MHwxfHNlYXJjaHwyfHxhcnRpc2FuJTIwaGFuZGNyYWZ0ZWQlMjBkZXNpZ24lMjBjZXJhbWljcyUyMGZ1cm5pdHVyZXxlbnwwfHx8fDE3OTU2OTMwODd8MA&ixlib=rb-4.1.0&q=85",
+        "materials": "High-iron Natural Terracotta, Porous Breathable Walls",
+        "dimensions": "22cm Diameter × 20cm H",
+        "description": "Naturally breathable clay promotes healthy root aeration and moisture regulation. Develops a graceful mineral patina over seasons."
+      },
+      {
+        "id": "prod_07",
+        "title": "Orb Ambient Lunar Night Light",
+        "category": "Ambient Lighting",
+        "price": 135.00,
+        "rating": 4.9,
+        "reviewsCount": 54,
+        "edition": "Series 02",
+        "stock": 5,
+        "image": "https://images.unsplash.com/photo-1695326463222-ddee25d37a3f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MTJ8MHwxfHNlYXJjaHw0fHxtaW5pbWFsaXN0JTIwaG9tZSUyMGRlY29yJTIwY29mZmVlJTIwbWFrZXIlMjBsYW1wfGVufDB8fHx8MTc5NTY5MzA4N3ww&ixlib=rb-4.1.0&q=85",
+        "materials": "Frosted Diffuse Glass, Milled Sandstone Base, Warm 2200K LED",
+        "dimensions": "16cm Spherical Globe",
+        "description": "Emits an unhurried, amber glow modeled on harvest moonlight. Includes 3-stage capacitive brass touch dimmer."
+      },
+      {
+        "id": "prod_08",
+        "title": "Indigo Glaze Tall Ikebana Cylinder",
+        "category": "Ceramics & Vessels",
+        "price": 210.00,
+        "rating": 5.0,
+        "reviewsCount": 11,
+        "edition": "Master Artisan Signature / 12 Made",
+        "stock": 2,
+        "image": "https://images.unsplash.com/photo-1603252711728-c430e4cf5b36?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMjV8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBjZXJhbWljJTIwdmFzZSUyMHRhYmxld2FyZXxlbnwwfHx8fDE3OTU2OTMwODF8MA&ixlib=rb-4.1.0&q=85",
+        "materials": "Dark Iron Clay, Hand-painted Cobalt & Wood-Ash",
+        "dimensions": "42cm H × 12cm Diameter",
+        "description": "Monumental columnar vessel honoring traditional Ikebana flower arrangement. Deep natural cobalt bloom with crystalline glaze breaks."
+      }
+    ]
+  },
+  "testing_attributes": {
+    "rule": "Every interactive and critical informational element MUST feature a unique data-testid matching the standardized pattern.",
+    "specifications": [
+      { "element": "Storefront Header", "data-testid": "storefront-header" },
+      { "element": "Brand Logo Link", "data-testid": "brand-logo-link" },
+      { "element": "Search Input", "data-testid": "product-search-input" },
+      { "element": "Search Clear Button", "data-testid": "product-search-clear-button" },
+      { "element": "Category Filter Button", "data-testid": "category-filter-{slug}" },
+      { "element": "Sort Select Trigger", "data-testid": "product-sort-select" },
+      { "element": "In-Stock Toggle", "data-testid": "filter-instock-toggle" },
+      { "element": "Product Card", "data-testid": "product-card-{id}" },
+      { "element": "Product Card Image", "data-testid": "product-card-image-{id}" },
+      { "element": "Product Card Title", "data-testid": "product-card-title-{id}" },
+      { "element": "Product Card Price", "data-testid": "product-card-price-{id}" },
+      { "element": "Quick Add Button", "data-testid": "product-quick-add-{id}" },
+      { "element": "Product Details Trigger/Modal", "data-testid": "product-details-trigger-{id}" },
+      { "element": "Cart Drawer Trigger Button", "data-testid": "cart-drawer-trigger-button" },
+      { "element": "Cart Badge Count", "data-testid": "cart-item-count-badge" },
+      { "element": "Cart Drawer Container", "data-testid": "cart-drawer" },
+      { "element": "Cart Drawer Close Button", "data-testid": "cart-drawer-close-button" },
+      { "element": "Cart Item Row", "data-testid": "cart-item-row-{id}" },
+      { "element": "Cart Quantity Decrease", "data-testid": "cart-qty-decrease-{id}" },
+      { "element": "Cart Quantity Increase", "data-testid": "cart-qty-increase-{id}" },
+      { "element": "Cart Quantity Value", "data-testid": "cart-qty-value-{id}" },
+      { "element": "Cart Item Remove", "data-testid": "cart-item-remove-{id}" },
+      { "element": "Cart Subtotal Display", "data-testid": "cart-subtotal-display" },
+      { "element": "Checkout Button in Cart", "data-testid": "cart-checkout-button" },
+      { "element": "Checkout Modal", "data-testid": "checkout-dialog" },
+      { "element": "Checkout Form Full Name", "data-testid": "checkout-input-name" },
+      { "element": "Checkout Form Email", "data-testid": "checkout-input-email" },
+      { "element": "Checkout Form Address", "data-testid": "checkout-input-address" },
+      { "element": "Checkout Form City", "data-testid": "checkout-input-city" },
+      { "element": "Checkout Submit Order Button", "data-testid": "checkout-submit-order-button" },
+      { "element": "Order Confirmation Panel", "data-testid": "order-confirmation-container" },
+      { "element": "Order Confirmation ID", "data-testid": "order-confirmation-id" },
+      { "element": "Product Modal Quantity Decrease", "data-testid": "modal-qty-decrease" },
+      { "element": "Product Modal Quantity Increase", "data-testid": "modal-qty-increase" },
+      { "element": "Product Modal Add to Cart", "data-testid": "modal-add-to-cart-button" },
+      { "element": "Toast Notification", "data-testid": "cart-toast-notification" }
+    ]
+  },
+  "backend_and_api_specifications": {
+    "engine": "FastAPI (backend/server.py)",
+    "database": "MongoDB via motor & existing db client",
+    "endpoints": [
+      {
+        "method": "GET",
+        "path": "/api/products",
+        "params": "category (optional), search (optional), in_stock_only (optional, boolean), sort (optional: 'curated' | 'price_asc' | 'price_desc' | 'rating')",
+        "response": "List of Product items with full craft provenance metadata"
+      },
+      {
+        "method": "GET",
+        "path": "/api/products/{id}",
+        "response": "Detailed single Product record"
+      },
+      {
+        "method": "POST",
+        "path": "/api/orders",
+        "body": "{ items: [{ product_id, quantity, unit_price, title, image }], shipping_details: { name, email, address, city, shipping_method }, total_amount: float, promo_code: optional string }",
+        "response": "{ order_id, status: 'confirmed', estimated_delivery: string, total_amount: float, created_at: string }"
+      },
+      {
+        "method": "GET",
+        "path": "/api/orders/{order_id}",
+        "response": "Full historical order snapshot"
+      }
+    ],
+    "fallback_client_state": "The React application should seamlessly cache and provide offline-resilient state via TanStack Query and localStorage so that product browsing, filtering, cart management, and demo checkout complete without interruption even if network latency spikes."
+  },
+  "instructions_to_main_agent": [
+    "1. Replace the placeholder splash in src/pages/Home.tsx with the complete Atelier Kin e-commerce storefront containing Hero showcase, Sticky Filter bar, Tetris/Responsive Product Grid, Product Detail Modal, Cart Drawer, and Checkout Modal.",
+    "2. Implement backend routes in backend/server.py under /api: GET /api/products, GET /api/products/{id}, POST /api/orders, and GET /api/orders/{order_id}. Seed the initial 8 artisan items automatically into MongoDB if the collection is empty.",
+    "3. Adhere strictly to the fonts in package.json: Use '@fontsource-variable/playfair-display' or '@fontsource-variable/lora' for headings and '@fontsource-variable/manrope' or '@fontsource/ibm-plex-sans' for UI, with '@fontsource-variable/jetbrains-mono' or '@fontsource/ibm-plex-mono' for batch numbers, SKUs, and prices. Import them in src/index.css or main.tsx.",
+    "4. Install any necessary icons like lucide-react (already present) to render shopping bags, search, filters, stars, checkmarks, leaf/craft icons, and close triggers.",
+    "5. Ensure every single interactive element has its specified data-testid attribute for robust automated verification.",
+    "6. Build a live, polished Cart Drawer with slide-over animation using Framer Motion (package: motion) or custom Tailwind sheet transition with shipping goal progress bar.",
+    "7. Include a working Demo Checkout modal with realistic form validation, coupon code support ('ATELIER10' for 10% off), instant mock processing, and celebratory confirmation state.",
+    "8. Keep colors tactile: unbleached paper bg (#F9F8F5), charcoal espresso text (#1A1917), terracotta primary CTA buttons (#C85A32), and subtle stone borders (#E8E5DC). No generic AI gradients or blue SaaS vibes."
+  ]
+}
